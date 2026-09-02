@@ -1,18 +1,18 @@
 # 🔒 Segurança & Application Security (AppSec)
 
-Auditorias especializadas linha a linha para blindar a aplicação contra ataques reais, fraudes e vulnerabilidades conhecidas, 100% alinhadas ao **OWASP ASTF 2023** e ao **OWASP Cheat Sheet Series**.
+Auditorias especializadas linha a linha para blindar a aplicação contra ataques reais, fraudes e vulnerabilidades conhecidas, 100% alinhadas ao **OWASP ASTF 2023**, **OWASP WSTG v4.2** e **OWASP Cheat Sheet Series**.
 
 ---
 
-## 1. OWASP API Security Top 10 (ASTF Suite)
+## 1. OWASP API Security Top 10 (ASTF & WSTG Suite)
 * **Arquivo:** `prompts/security/api.md`
-* **Escopo:** Suíte de 16 módulos de teste do OWASP ASTF, autorização cruzada com 2 tokens (BOLA/BFLA), BOPLA (Mass Assignment & Excessive Data Exposure), GraphQL Security, gRPC reflection/interceptors, GenAI/LLM prompt injection, SSRF, detecção de Shadow/Zombie APIs e geração de relatório SARIF v2.1.0.
+* **Escopo:** Suíte de 16 módulos de teste do OWASP ASTF, autorização cruzada com 2 tokens (BOLA/BFLA), BOPLA (Mass Assignment & Excessive Data Exposure), validação de Magic Bytes em uploads (WSTG-BUSL-08), Directory Traversal (WSTG-ATHZ-01), SSTI (WSTG-INPV-18), WebSockets/CSWSH (WSTG-CLNT-10), GraphQL Security, gRPC reflection/interceptors, GenAI/LLM prompt injection, SSRF, detecção de Shadow/Zombie APIs e geração de relatório SARIF v2.1.0.
 
 ---
 
-## 2. Business Logic Flaws & Idempotência
+## 2. Business Logic Flaws, Idempotência & Uploads (WSTG-BUSL)
 * **Arquivo:** `prompts/security/business.md`
-* **Escopo:** OWASP Business Logic Security, integridade de preços/quantidades, validação mandatória de chaves de idempotência (`Idempotency-Key`) com locks distribuídos, pulo de etapas (*skip-step*), TOCTOU, poluição de parâmetros HTTP (HPP) e trilhas de auditoria imutáveis.
+* **Escopo:** OWASP Business Logic Security e testes WSTG-BUSL, integridade de preços/quantidades, validação de Magic Bytes em comprovantes/documentos com renomeação UUID (anti-path traversal), chaves de idempotência (`Idempotency-Key`) com locks distribuídos, pulo de etapas (*skip-step*), TOCTOU, poluição de parâmetros HTTP (HPP) e trilhas de auditoria imutáveis.
 
 ---
 
@@ -22,15 +22,15 @@ Auditorias especializadas linha a linha para blindar a aplicação contra ataque
 
 ---
 
-## 4. Frontend & SPAs (OWASP Client-Side Security)
+## 4. Frontend & SPAs (OWASP Client-Side & WSTG-CLNT)
 * **Arquivo:** `prompts/security/frontend.md`
-* **Escopo:** OWASP Client-Side Security & DOM XSS, suporte a **Trusted Types API** (`require-trusted-types-for 'script'`), validação estrita de `window.postMessage`, prefixos de cookies seguros (`__Host-` / `__Secure-`), Clickjacking Defense (`frame-ancestors`), CSP estrito e Core Web Vitals.
+* **Escopo:** OWASP Client-Side Security e WSTG-CLNT, suporte a **Trusted Types API** (`require-trusted-types-for 'script'`), SSTI em SSR (WSTG-INPV-18), segurança de WebSockets & CSWSH (WSTG-CLNT-10), validação estrita de `window.postMessage`, prefixos de cookies seguros (`__Host-` / `__Secure-`), Clickjacking Defense (`frame-ancestors`), CSP estrito e Core Web Vitals.
 
 ---
 
-## 5. Gestão de Segredos & Criptografia (OWASP Standards)
+## 5. Gestão de Segredos, Criptografia & Sessão (WSTG-SESS)
 * **Arquivo:** `prompts/security/secrets.md`
-* **Escopo:** Scanner automatizado de credenciais com `trufflehog3`, padrão ouro de hashing de senhas (**Argon2id** $\ge 64\,\text{MB}$, 3 iterações, 4 threads / bcrypt $\ge 12$), arquitetura de Salt + Pepper com KMS, mitigação de Timing Attacks (`crypto.timingSafeEqual`) e limpeza de memória (*zeroization*).
+* **Escopo:** Scanner automatizado de credenciais com `trufflehog3`, padrão ouro de hashing de senhas (**Argon2id** $\ge 64\,\text{MB}$, 3 iterações, 4 threads / bcrypt $\ge 12$), regeneração de Session ID pós-login (WSTG-SESS-03 - anti-session fixation), proteção contra enumeração de contas (WSTG-IDNT-04), arquitetura de Salt + Pepper com KMS, mitigação de Timing Attacks (`crypto.timingSafeEqual`) e limpeza de memória (*zeroization*).
 
 ---
 
