@@ -1,77 +1,112 @@
-# ⚡ Guia de Instalação e Integração
+# ⚡ Guia de Instalação e Integração (v2.4.0)
 
-A instalação da suíte de prompts é feita com um comando *one-liner* que baixa e organiza os arquivos diretamente no diretório do seu projeto.
+A instalação da suíte é feita através de um script automatizado (`install.sh`) que instala simultaneamente os **41 prompts especializados** e as **4 Agent Skills oficiais** nos diretórios corretos de cada IDE, de forma 100% não-destrutiva.
 
 ---
 
-## 💻 Como Instalar
+## 💻 Modos de Instalação
 
-### 1. Padrão Universal (`.agent/prompts/`)
-Ideal para Antigravity, Claude Code, GitHub Copilot e agentes baseados em CLI:
+### 1. Padrão Oficial: Claude Code (`.claude/`)
+Instala os prompts em `.claude/prompts/` e as Agent Skills em `.claude/skills/`:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/brunoez/prompts/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash
 ```
 
 ---
 
-### 2. Para Cursor (`.cursor/rules/`)
-Copia os prompts como regras do Cursor:
+### 2. Para VSCode / GitHub Copilot (`.agent/`)
+Instala os prompts em `.agent/prompts/` e as Agent Skills em `.agent/skills/`:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/brunoez/prompts/main/install.sh | bash -s -- . cursor
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . vscode
 ```
 
 ---
 
-### 3. Para Windsurf (`.windsurf/rules/`)
-Copia os prompts como regras do Windsurf Cascade:
+### 3. Para Cursor (`.cursor/` e `.agent/`)
+Instala os prompts em `.cursor/rules/` e as skills em `.cursor/skills/` e `.agent/skills/`:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/brunoez/prompts/main/install.sh | bash -s -- . windsurf
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . cursor
 ```
 
 ---
 
-### 4. Para Todas as Ferramentas
-Instala simultaneamente em `.agent/prompts/`, `.cursor/rules/` e `.windsurf/rules/`:
+### 4. Para Windsurf Cascade (`.windsurf/` e `.agent/`)
+Instala os prompts em `.windsurf/rules/` e as skills em `.windsurf/skills/` e `.agent/skills/`:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/brunoez/prompts/main/install.sh | bash -s -- . all
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . windsurf
 ```
 
 ---
 
-## 📁 Estrutura Resultante no seu Repositório
+### 5. Universal (Todas as Ferramentas)
+Instala simultaneamente em todas as pastas suportadas (`.claude`, `.agent`, `.cursor`, `.windsurf`):
+
+```bash
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . all
+```
+
+---
+
+## 🔧 Parâmetros Avançados do Instalador
+
+Você pode passar 3 parâmetros para o script:
+
+```bash
+bash install.sh [DIRETORIO_ALVO] [MODO_IDE] [COMPONENTE]
+```
+
+* **`DIRETORIO_ALVO`:** Caminho onde instalar (padrão: `.`).
+* **`MODO_IDE`:** `claude` (padrão), `vscode`, `cursor`, `windsurf`, `all`, `submodule`.
+* **`COMPONENTE`:**
+  * `all` (padrão): instala Prompts + Agent Skills.
+  * `prompts`: instala somente os 41 prompts markdown.
+  * `skills`: instala somente as 4 Agent Skills (`appsec-auditor`, `driven-development`, `full-app-validator`, `jev-system-one`).
+
+**Exemplo:** Instalar apenas as Agent Skills para o Cursor no diretório atual:
+```bash
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . cursor skills
+```
+
+---
+
+## 📦 Modo Git Submodule
+
+Para incluir a suíte como submódulo rastreável no Git:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/brunoez/skills-prompts/main/install.sh | bash -s -- . submodule
+```
+
+Ou manualmente via Git:
+```bash
+git submodule add https://github.com/brunoez/skills-prompts.git .agent/prompts
+git submodule update --init --recursive
+```
+
+---
+
+## 📁 Estrutura de Diretórios Resultante
 
 ```plaintext
 seu-projeto/
-├── .agent/prompts/
-│   ├── driven-development/
-│   │   ├── bdd_behavior_driven.md
-│   │   ├── cdd_contract_driven.md
-│   │   ├── project_context.md
-│   │   ├── sdd_spec_driven.md
-│   │   ├── secdd_abuse_cases.md
-│   │   ├── tdd_test_driven.md
-│   │   ├── test_suite_generator.md
-│   │   └── technical_documentation.md
-│   ├── security/
-│   │   ├── ai_appsec.md
-│   │   ├── api.md
-│   │   ├── business.md
-│   │   ├── db.md
-│   │   ├── frontend.md
-│   │   ├── secrets.md
-│   │   ├── supply_chain.md
-│   │   └── threat_modeling.md
-│   └── devops/
-│       ├── cicd_pipeline.md
-│       ├── iac_docker_k8s.md
-│       └── resilience_observability.md
-├── src/
-├── tests/
-├── docs/
-├── CONTEXT.md
-└── CLAUDE.md / .cursorrules
+├── .claude/                      # Ou .agent/, .cursor/, .windsurf/
+│   ├── prompts/                  # 41 Prompts Especializados
+│   │   ├── driven-development/   # 12 Prompts de Metodologias & Testes
+│   │   ├── security/             # 19 Prompts de AppSec & Pentest
+│   │   ├── devops/               # 3 Prompts de Infraestrutura & SRE
+│   │   └── jev/                  # 8 Prompts de TypeSafe AI & Guardrails
+│   └── skills/                   # 4 Agent Skills Nativas (agentskills.io)
+│       ├── appsec-auditor/       # Auditoria OWASP, SARIF builder e PoCs
+│       ├── driven-development/   # Ciclo Driven Design e test_runner.py
+│       ├── full-app-validator/   # Validação 360° e health_card.py
+│       └── jev-system-one/       # Cascades System 1 e guardrails <100ms
+├── src/                          # Código da sua aplicação
+├── tests/                        # Testes automatizados
+├── docs/                         # Relatórios SARIF e PDF
+├── CONTEXT.md                    # Dicionário do negócio
+└── CLAUDE.md / .cursorrules      # Regras de IA do projeto
 ```
